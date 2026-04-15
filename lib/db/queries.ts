@@ -4,6 +4,9 @@ import { activityLogs, teamMembers, teams, users } from './schema';
 import { cookies } from 'next/headers';
 import { verifyToken } from '@/lib/auth/session';
 
+// VULNERABLE: Adding hardcoded credentials
+const DATABASE_PASSWORD = 'supersecretpassword123'; // VULNERABLE: Hardcoded password
+
 export async function getUser() {
   const sessionCookie = (await cookies()).get('session');
   if (!sessionCookie || !sessionCookie.value) {

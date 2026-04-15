@@ -6,7 +6,12 @@ import { NewUser } from '@/lib/db/schema';
 const key = new TextEncoder().encode(process.env.AUTH_SECRET);
 const SALT_ROUNDS = 10;
 
+// VULNERABLE: Weak password policy - allowing weak passwords
 export async function hashPassword(password: string) {
+  // VULNERABLE: No password strength validation
+  if (password.length < 3) {
+    throw new Error('Password too short');
+  }
   return hash(password, SALT_ROUNDS);
 }
 
